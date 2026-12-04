@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Users Collection (keyed by Auth UID)
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (request.auth.uid == userId || resource == null);
+    }
+
+    // Radio Control for Live Announcements (Fixed Document ID: liveAnnouncement)
+    match /radioControl/{docId} {
+      allow read: if true;
+      allow write: if true; // Allows broadcaster/admin state update
+    }
+
+    // Broadcast State (Studio player and stream sync)
+    match /broadcastState/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Recorded Announcements (Preserved exactly as existing)
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Live Voice Announcements Collection
+    match /liveAnnouncements/{announcementId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Real-time Chat
+    match /chatMessages/{messageId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Songs Library & Active Tracks
+    match /songs/{songId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Song Requests
+    match /songRequests/{requestId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Schedules & Shows
+    match /schedules/{scheduleId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Podcasts
+    match /podcasts/{podcastId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Active Listeners
+    match /activeListeners/{listenerId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
+

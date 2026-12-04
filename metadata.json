@@ -1,0 +1,6 @@
+{
+  "name": "EduVibe Radio",
+  "description": "Live College Radio app featuring EduVibe Radio on-air stream, play/pause controls, volume slider, now playing track, RJ host details, live listener count, and live badges.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
